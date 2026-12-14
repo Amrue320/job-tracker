@@ -1,0 +1,31 @@
+# Render Blueprint: creates the API web service and a PostgreSQL database.
+# Render dashboard -> New -> Blueprint -> pick this repo.
+services:
+  - type: web
+    name: job-tracker-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: job-tracker-db
+          property: connectionString
+      - key: DB_SSL
+        value: "false" # internal Render connection; set "true" if you use Neon/Supabase
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: CLIENT_URL
+        sync: false # set to your Vercel/Netlify URL after the front end is deployed
+
+databases:
+  - name: job-tracker-db
+    plan: free
+    databaseName: jobtracker
