@@ -28,17 +28,19 @@ export default function ApplicationForm({ initialValues, onSubmit, submitLabel, 
   const [submitting, setSubmitting] = useState(false);
   const [serverError, setServerError] = useState('');
 
+  // A field shows errors once the user has typed in it ("touched"), or after submit.
+  // BUG FIX: we used to mark fields touched on blur. Clicking "Save" blurred the
+  // empty Company box, its error appeared, the Save button jumped down and the
+  // click missed it. Now an untouched field stays quiet until submit.
   const handleChange = (e) => {
     const { name, value } = e.target;
     const next = { ...values, [name]: value };
     setValues(next);
-    if (touched[name]) setErrors(validateApplication(next)); // live feedback after first blur
+    setTouched((t) => ({ ...t, [name]: true }));
+    setErrors(validateApplication(next)); // live feedback while typing
   };
 
-  const handleBlur = (e) => {
-    setTouched((t) => ({ ...t, [e.target.name]: true }));
-    setErrors(validateApplication(values));
-  };
+  const handleBlur = () => setErrors(validateApplication(values));
 
   const handleSubmit = async (e) => {
     e.preventDefault();
