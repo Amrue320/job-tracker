@@ -2,9 +2,8 @@
 
 A full-stack web app where job seekers sign up, log in and track every job application they make: company, role, status, applied date and notes.
 
-**Live app:** https://YOUR-APP.vercel.app  
-**Live API:** https://YOUR-API.onrender.com/api/health
-
+**Live app:** https://job-tracker-1c2x-nk92aa5hp-amrue320s-projects.vercel.app  
+**Live API:** https://job-tracker-api-humw.onrender.com
 ### Demo login
 
 | Email | Password |
